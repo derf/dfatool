@@ -480,7 +480,7 @@ def boxplot_param(args, model):
         )
         param_desc = list(
             map(
-                lambda param_key: ", ".join(
+                lambda param_key: "\n".join(
                     map(
                         lambda ip: f"{model.param_name(ip[0])}={ip[1]}",
                         filter(
@@ -496,6 +496,7 @@ def boxplot_param(args, model):
             dp.boxplot(
                 param_desc,
                 list(map(lambda k: by_param[(name, k)][attribute], param_keys)),
+                figsize=(len(param_desc) * 2.25, 6),
                 output=f"{args.boxplot_param}{name}-{attribute}.pdf",
                 title=title,
                 ylabel=attribute,

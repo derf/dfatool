@@ -399,8 +399,9 @@ def boxplot(
     output=None,
     show=True,
     title=None,
+    figsize=(10, 6),
 ):
-    fig, ax1 = plt.subplots(figsize=(10, 6))
+    fig, ax1 = plt.subplots(figsize=figsize)
     if title:
         ax1.set_title(f"{title} (n={len(measurements[0])})")
     else:
