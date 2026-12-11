@@ -657,6 +657,10 @@ def filter_aggregate_by_param(aggregate, parameters, parameter_filter):
         for name in names_to_remove:
             aggregate.pop(name)
 
+    if not any(aggregate.values()):
+        logger.warning("filter_aggregate_by_param: removed all observations")
+        logger.warning(f"parameter_filter = {parameter_filter}")
+
 
 def detect_outliers_in_aggregate(aggregate, z_limit=10, remove_outliers=False):
     for name in aggregate.keys():
